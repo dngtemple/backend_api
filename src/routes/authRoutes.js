@@ -4,8 +4,8 @@ const { register, login, logout, getMe } = require('../controllers/authControlle
 const { protect } = require('../middleware/auth');
 const { registerRules, loginRules } = require('../validators/authValidators');
 
-router.post('/register', registerRules, register);
-router.post('/login', loginRules, login);
+router.post('/register', ...registerRules, register);
+router.post('/login', ...loginRules, login);
 router.post('/logout', protect, logout);
 router.get('/me', protect, getMe);
 

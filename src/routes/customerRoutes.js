@@ -10,14 +10,11 @@ const {
 const { protect } = require('../middleware/auth');
 const { customerRules, updateCustomerRules } = require('../validators/customerValidators');
 
-router.use(protect);
+router.get('/', protect, getCustomers);
+router.post('/', protect, ...customerRules, createCustomer);
 
-router.route('/').get(getCustomers).post(customerRules, createCustomer);
-
-router
-  .route('/:id')
-  .get(getCustomer)
-  .put(updateCustomerRules, updateCustomer)
-  .delete(deleteCustomer);
+router.get('/:id', protect, getCustomer);
+router.put('/:id', protect, ...updateCustomerRules, updateCustomer);
+router.delete('/:id', protect, deleteCustomer);
 
 module.exports = router;
